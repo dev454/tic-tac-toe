@@ -1,0 +1,184 @@
+:root {
+  --cell: 100px;
+  --cell-font: 2.5rem;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: #0f1117;
+  color: #e8e8e8;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  padding: 16px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+}
+
+/* ── Status ─────────────────────────────────────────────────────────────────── */
+
+#status {
+  font-size: 1.1rem;
+  color: #9ca3af;
+  min-height: 1.5em;
+  transition: color 0.3s;
+}
+
+#status.x-turn { color: #60a5fa; }
+#status.o-turn { color: #f87171; }
+
+#status.pulsing {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.45; }
+}
+
+/* ── Find Game button ────────────────────────────────────────────────────────── */
+
+#find-game-btn {
+  position: relative;
+  padding: 12px 36px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f1117;
+  background: #6366f1;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, opacity 0.2s;
+}
+
+#find-game-btn:hover:not(:disabled) {
+  background: #818cf8;
+}
+
+#find-game-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+#find-game-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+#find-game-btn.loading {
+  color: transparent;
+}
+
+#find-game-btn.loading::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  top: 50%;
+  left: 50%;
+  margin: -9px 0 0 -9px;
+  border: 2.5px solid rgba(15, 17, 23, 0.35);
+  border-top-color: #0f1117;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Board ───────────────────────────────────────────────────────────────────── */
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, var(--cell));
+  grid-template-rows: repeat(3, var(--cell));
+  border: 2px solid #374151;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cell {
+  width: var(--cell);
+  height: var(--cell);
+  background: #1a1d27;
+  border: 1px solid #374151;
+  font-size: var(--cell-font);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.25s;
+  color: inherit;
+}
+
+.cell:hover:not(:disabled) {
+  background: #252836;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell.x {
+  color: #60a5fa;
+  animation: pop 0.22s ease-out;
+}
+
+.cell.o {
+  color: #f87171;
+  animation: pop 0.22s ease-out;
+}
+
+.cell.winning {
+  background: #14532d;
+  box-shadow: inset 0 0 0 2px #4ade80;
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.4); opacity: 0; }
+  65%  { transform: scale(1.18); }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+/* ── Play Again button ───────────────────────────────────────────────────────── */
+
+#play-again-btn {
+  padding: 10px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e8e8e8;
+  background: transparent;
+  border: 2px solid #6366f1;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+#play-again-btn:hover {
+  background: #6366f1;
+  color: #ffffff;
+}
+
+/* ── Mobile ──────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 400px) {
+  :root {
+    --cell: calc(90vw / 3);
+    --cell-font: 8vw;
+  }
+
+  h1 { font-size: 1.8rem; }
+  #status { font-size: 1rem; }
+}
